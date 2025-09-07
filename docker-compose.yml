@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  superalgos:
+    image: ghcr.io/superalgos/superalgos:latest
+    container_name: superalgos-trading
+    ports:
+      - "34248:34248"
+      - "18041:18041"
+    volumes:
+      - ./data:/Superalgos/Platform/My-Data-Storage
+      - ./workspaces:/Superalgos/Platform/My-Workspaces
+      - ./plugins:/Superalgos/Plugins
+      - ./secrets:/Superalgos/My-Secrets
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    mem_limit: 32g
+    cpus: 12.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:34248"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

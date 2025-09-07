@@ -1,0 +1,33 @@
+# Secrets and API Keys
+secrets/
+*.key
+*.pem
+*credentials*
+*secret*
+*api-key*
+
+# Data and Logs
+data/
+logs/
+*.log
+
+# Workspaces (may contain sensitive data)
+workspaces/
+
+# Docker
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+temp/
+tmp/
+*.tmp
